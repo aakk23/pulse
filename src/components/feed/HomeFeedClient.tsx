@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Clapperboard, Flame, Sparkles } from "lucide-react";
 import type { PostDTO, ProfileDTO } from "@/lib/types/domain";
 import { cn } from "@/lib/utils";
 import { PostComposer } from "@/components/post/PostComposer";
@@ -13,6 +14,14 @@ interface HomeFeedClientProps {
   publicTrendingPosts?: PostDTO[];
 }
 
+const QUICK_TOPICS = [
+  { tag: "trending", label: "Trending" },
+  { tag: "moviereviews", label: "Film Reviews" },
+  { tag: "dailyquote", label: "Daily Quotes" },
+  { tag: "ai", label: "AI & Tech" },
+  { tag: "books", label: "Books" },
+];
+
 export function HomeFeedClient({
   currentUser,
   configured,
@@ -22,45 +31,59 @@ export function HomeFeedClient({
   const [latestPost, setLatestPost] = useState<PostDTO | null>(null);
 
   return (
-    <div>
-      <div className="sticky top-0 z-30 bg-[var(--bg)]/85 backdrop-blur border-b border-[var(--border)] flex">
-        <button
-          type="button"
-          onClick={() => setTab("for-you")}
-          className={cn(
-            "flex-1 py-3.5 text-sm font-semibold relative hover:bg-[var(--surface-hover)] transition cursor-pointer",
-            tab === "for-you" ? "text-[var(--fg)]" : "text-[var(--muted)]"
-          )}
-        >
-          For you
-          {tab === "for-you" && (
-            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-1 rounded-full bg-[var(--accent)]" />
-          )}
-        </button>
-
-        {currentUser && (
+    <div className="space-y-4">
+      {/* Segmented Feed Control + Topic Jump Chips */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="inline-flex p-1 rounded-full pulse-card w-fit">
           <button
             type="button"
-            onClick={() => setTab("following")}
+            onClick={() => setTab("for-you")}
             className={cn(
-              "flex-1 py-3.5 text-sm font-semibold relative hover:bg-[var(--surface-hover)] transition cursor-pointer",
-              tab === "following" ? "text-[var(--fg)]" : "text-[var(--muted)]"
+              "px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5",
+              tab === "for-you"
+                ? "bg-[var(--fg)] text-[var(--bg)] shadow-sm"
+                : "text-[var(--muted)] hover:text-[var(--fg)]"
             )}
           >
-            Following
-            {tab === "following" && (
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-1 rounded-full bg-[var(--accent)]" />
-            )}
+            <Sparkles className="w-3.5 h-3.5" />
+            For You
           </button>
-        )}
+
+          {currentUser && (
+            <button
+              type="button"
+              onClick={() => setTab("following")}
+              className={cn(
+                "px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer",
+                tab === "following"
+                  ? "bg-[var(--fg)] text-[var(--bg)] shadow-sm"
+                  : "text-[var(--muted)] hover:text-[var(--fg)]"
+              )}
+            >
+              Following
+            </button>
+          )}
+        </div>
+
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          {QUICK_TOPICS.map((t) => (
+            <Link
+              key={t.tag}
+              href={`/hashtags/${t.tag}`}
+              className="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold bg-[var(--surface)] border border-[var(--border)] text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--accent)]/40 transition"
+            >
+              #{t.tag}
+            </Link>
+          ))}
+        </div>
       </div>
 
       {!configured && (
-        <div className="m-4 p-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-sm space-y-2">
-          <p className="font-semibold">Connect Supabase to go live</p>
+        <div className="rounded-3xl pulse-card p-5 text-sm space-y-2">
+          <p className="font-bold">Connect Supabase to go live</p>
           <p className="text-[var(--muted)]">
-            Copy <code>.env.example</code> to <code>.env.local</code>, add your free
-            Supabase project URL/keys, and run the two SQL migrations in{" "}
+            Copy <code>.env.example</code> to <code>.env.local</code>, add your
+            Supabase keys, and apply the SQL migrations in{" "}
             <code>supabase/migrations/</code>.
           </p>
         </div>
@@ -83,34 +106,53 @@ export function HomeFeedClient({
             prependPost={latestPost}
             emptyMessage={
               tab === "following"
-                ? "Follow people to see their latest posts here."
+                ? "Follow a few Featured Voices in the sidebar to fill this stream."
                 : "No posts yet. Publish the first Pulse above!"
             }
           />
         </>
       ) : (
         <>
-          <div className="px-4 py-6 border-b border-[var(--border)] bg-[var(--surface)]/50">
-            <h1 className="text-xl font-extrabold tracking-tight">
-              Short, sharp, text-first conversations.
-            </h1>
-            <p className="text-sm text-[var(--muted)] mt-1">
-              Sign in to publish 280-character posts, build your feed, and follow topics
-              you care about.
-            </p>
-            <div className="mt-4 flex gap-2">
-              <Link
-                href="/signup"
-                className="px-4 py-2 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition"
-              >
-                Create account
-              </Link>
-              <Link
-                href="/login"
-                className="px-4 py-2 rounded-full border border-[var(--border)] hover:bg-[var(--surface-hover)] font-semibold text-sm transition"
-              >
-                Sign in
-              </Link>
+          {/* Editorial Hero Card for Logged-Out Visitors */}
+          <div className="rounded-3xl pulse-card overflow-hidden relative">
+            <div className="h-1 w-full bg-gradient-to-r from-[#ff563f] via-[#f59e0b] to-[#6366f1]" />
+            <div className="p-6 sm:p-7">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] text-[11px] font-bold uppercase tracking-wider mb-3">
+                <Flame className="w-3 h-3" />
+                Live · Text-First Stream
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                Signal over noise.
+                <br />
+                <span className="text-[var(--muted)] font-bold">
+                  Quotes, reviews, and what matters right now.
+                </span>
+              </h1>
+              <div className="mt-4 flex flex-wrap gap-2 text-xs text-[var(--muted)]">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--bg-subtle)] border border-[var(--border)]">
+                  <Sparkles className="w-3 h-3 text-indigo-400" /> Daily Quotes
+                </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--bg-subtle)] border border-[var(--border)]">
+                  <Clapperboard className="w-3 h-3 text-amber-500" /> Movie Reviews
+                </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--bg-subtle)] border border-[var(--border)]">
+                  <Flame className="w-3 h-3 text-[var(--accent)]" /> Real-Time Radar
+                </span>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <Link
+                  href="/signup"
+                  className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#ff563f] to-[#f59e0b] text-white font-bold text-sm shadow-md hover:brightness-110 transition"
+                >
+                  Create free account
+                </Link>
+                <Link
+                  href="/login"
+                  className="px-5 py-2.5 rounded-full border border-[var(--border-strong)] hover:bg-[var(--surface-hover)] font-semibold text-sm transition"
+                >
+                  Sign in
+                </Link>
+              </div>
             </div>
           </div>
 

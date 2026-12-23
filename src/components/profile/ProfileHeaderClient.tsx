@@ -20,43 +20,39 @@ export function ProfileHeaderClient({
   const [followersCount, setFollowersCount] = useState(profile.followersCount);
 
   const joined = new Intl.DateTimeFormat("en-US", {
-    month: "long",
+    month: "short",
     year: "numeric",
   }).format(new Date(profile.createdAt));
 
   return (
-    <div>
-      <div className="sticky top-0 z-30 bg-[var(--bg)]/85 backdrop-blur border-b border-[var(--border)] px-4 py-2.5 flex items-center gap-3">
+    <div className="rounded-3xl pulse-card overflow-hidden">
+      {/* Subtle Gradient Banner */}
+      <div className="h-24 bg-gradient-to-r from-[#ff563f]/25 via-[#f59e0b]/20 to-[#6366f1]/20 relative px-4 pt-3">
         <Link
           href="/"
-          aria-label="Back to Home"
-          className="p-1.5 rounded-full hover:bg-[var(--surface-hover)] transition"
+          aria-label="Back to Stream"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full pulse-glass text-xs font-semibold hover:border-[var(--border-strong)] transition"
         >
-          <ArrowLeft className="w-5 h-5" />
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Stream
         </Link>
-        <div>
-          <h1 className="text-lg font-extrabold leading-tight">
-            {profile.displayName}
-          </h1>
-          <p className="text-xs text-[var(--muted)]">
-            {formatCompactCount(profile.postsCount)} posts
-          </p>
-        </div>
       </div>
 
-      <div className="px-4 py-5 border-b border-[var(--border)]">
-        <div className="flex items-start justify-between gap-4">
-          <Avatar
-            displayName={profile.displayName}
-            handle={profile.handle}
-            avatarUrl={profile.avatarUrl}
-            size="lg"
-          />
+      <div className="px-5 pb-5">
+        <div className="flex items-end justify-between gap-4 -mt-10">
+          <div className="p-1 rounded-[26px] bg-[var(--surface)]">
+            <Avatar
+              displayName={profile.displayName}
+              handle={profile.handle}
+              avatarUrl={profile.avatarUrl}
+              size="lg"
+            />
+          </div>
 
           {profile.isSelf ? (
             <Link
               href="/settings/profile"
-              className="px-4 py-1.5 rounded-full border border-[var(--border)] hover:bg-[var(--surface-hover)] text-sm font-semibold transition"
+              className="px-4 py-1.5 rounded-full border border-[var(--border-strong)] hover:bg-[var(--surface-hover)] text-xs font-semibold transition"
             >
               Edit profile
             </Link>
@@ -71,39 +67,48 @@ export function ProfileHeaderClient({
         </div>
 
         <div className="mt-3">
-          <div className="text-xl font-extrabold">{profile.displayName}</div>
-          <div className="text-sm text-[var(--muted)]">@{profile.handle}</div>
+          <h1 className="text-2xl font-extrabold tracking-tight">
+            {profile.displayName}
+          </h1>
+          <div className="text-sm text-[var(--muted)] font-mono-num">
+            @{profile.handle}
+          </div>
         </div>
 
         {profile.bio && (
-          <p className="mt-3 text-[15px] whitespace-pre-wrap break-words">
+          <p className="mt-3 text-[15px] leading-relaxed whitespace-pre-wrap break-words">
             {profile.bio}
           </p>
         )}
 
-        <div className="mt-3 flex items-center gap-1.5 text-xs text-[var(--muted)]">
-          <Calendar className="w-3.5 h-3.5" />
-          <span>Joined {joined}</span>
-        </div>
-
-        <div className="mt-3 flex items-center gap-5 text-sm">
+        <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-[var(--muted)]">
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5" />
+            Joined {joined}
+          </span>
+          <span className="font-mono-num">
+            <strong className="text-[var(--fg)]">
+              {formatCompactCount(profile.postsCount)}
+            </strong>{" "}
+            posts
+          </span>
           <Link
             href={`/${encodeURIComponent(profile.handle)}/following`}
-            className="hover:underline"
+            className="hover:underline font-mono-num"
           >
-            <strong className="tabular-nums">
+            <strong className="text-[var(--fg)]">
               {formatCompactCount(profile.followingCount)}
             </strong>{" "}
-            <span className="text-[var(--muted)]">Following</span>
+            following
           </Link>
           <Link
             href={`/${encodeURIComponent(profile.handle)}/followers`}
-            className="hover:underline"
+            className="hover:underline font-mono-num"
           >
-            <strong className="tabular-nums">
+            <strong className="text-[var(--fg)]">
               {formatCompactCount(followersCount)}
             </strong>{" "}
-            <span className="text-[var(--muted)]">Followers</span>
+            followers
           </Link>
         </div>
       </div>

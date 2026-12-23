@@ -15,19 +15,24 @@ export default async function HashtagPage({
   const { currentUser } = await getShellContext();
 
   return (
-    <div>
-      <div className="sticky top-0 z-30 bg-[var(--bg)]/85 backdrop-blur border-b border-[var(--border)] px-4 py-3 flex items-center gap-3">
-        <Link
-          href="/trending"
-          aria-label="Back to Trending"
-          className="p-1.5 rounded-full hover:bg-[var(--surface-hover)] transition"
-        >
-          <ArrowLeft className="w-5 h-5" />
-        </Link>
-        <div className="flex items-center gap-1.5">
-          <Hash className="w-5 h-5 text-[var(--accent)]" />
-          <h1 className="text-lg font-extrabold">{cleanTag}</h1>
+    <div className="space-y-4">
+      <div className="rounded-3xl pulse-card p-5 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/trending"
+            aria-label="Back to Pulse Radar"
+            className="p-2 rounded-full bg-[var(--bg-subtle)] hover:bg-[var(--surface-hover)] transition"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </Link>
+          <div className="flex items-center gap-1.5">
+            <Hash className="w-5 h-5 text-[var(--accent)]" />
+            <h1 className="text-xl font-extrabold tracking-tight">{cleanTag}</h1>
+          </div>
         </div>
+        <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+          Topic
+        </span>
       </div>
 
       <InfiniteFeed

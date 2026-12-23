@@ -1,34 +1,60 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #ffffff;
-  --surface: #f7f9fb;
-  --surface-hover: #eff3f6;
-  --border: #e4e8ec;
-  --fg: #0f1419;
-  --muted: #536471;
-  --accent: #1d9bf0;
-  --accent-hover: #1a8cd8;
-  --accent-soft: rgba(29, 155, 240, 0.12);
-  --like: #f91880;
-  --repost: #00ba7c;
-  --danger: #f4212e;
+  /* Warm Editorial Light Palette — intentionally NOT Twitter blue */
+  --bg: #f6f4ef;
+  --bg-subtle: #efece4;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-hover: #f2efe9;
+  --border: #e4dfd5;
+  --border-strong: #d4cdc0;
+  --fg: #121214;
+  --muted: #66635c;
+
+  /* Pulse Signature Accents */
+  --accent: #e63e27;         /* Pulse Vermilion / Coral */
+  --accent-hover: #cc321d;
+  --accent-soft: rgba(230, 62, 39, 0.1);
+  --accent-glow: rgba(230, 62, 39, 0.25);
+
+  --like: #e11d48;           /* Rose */
+  --repost: #16a34a;         /* Signal Green */
+  --quote: #d97706;          /* Warm Amber */
+  --bookmark: #6366f1;       /* Iris */
+  --danger: #dc2626;
+
+  --card-shadow: 0 1px 2px rgba(18, 18, 20, 0.04), 0 8px 24px -16px rgba(18, 18, 20, 0.12);
+  --pill-shadow: 0 8px 30px -12px rgba(18, 18, 20, 0.16);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0b0e11;
-    --surface: #14191f;
-    --surface-hover: #1b222a;
-    --border: #252d36;
-    --fg: #e7e9ea;
-    --muted: #8b98a5;
-    --accent: #1d9bf0;
-    --accent-hover: #1a8cd8;
-    --accent-soft: rgba(29, 155, 240, 0.16);
-    --like: #f91880;
-    --repost: #00ba7c;
-    --danger: #f4212e;
+    /* Deep Ink Obsidian Dark Palette */
+    --bg: #08090c;
+    --bg-subtle: #0e1015;
+    --surface: #111318;
+    --surface-elevated: #161921;
+    --surface-hover: #1c202a;
+    --border: #232833;
+    --border-strong: #323948;
+    --fg: #f1f2f5;
+    --muted: #8f96a6;
+
+    /* Luminous Pulse Coral */
+    --accent: #ff563f;
+    --accent-hover: #ff6e59;
+    --accent-soft: rgba(255, 86, 63, 0.14);
+    --accent-glow: rgba(255, 86, 63, 0.35);
+
+    --like: #fb7185;
+    --repost: #34d399;
+    --quote: #fbbf24;
+    --bookmark: #818cf8;
+    --danger: #f87171;
+
+    --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -18px rgba(0, 0, 0, 0.75);
+    --pill-shadow: 0 14px 40px -16px rgba(0, 0, 0, 0.85);
   }
 }
 
@@ -40,14 +66,52 @@ html,
 body {
   background-color: var(--bg);
   color: var(--fg);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  color: inherit;
+/* Subtle atmospheric ambient glow behind the feed */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(650px circle at 18% -5%, var(--accent-soft), transparent 55%),
+    radial-gradient(500px circle at 85% 8%, rgba(251, 191, 36, 0.06), transparent 55%);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.pulse-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+
+.pulse-glass {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--border);
+  box-shadow: var(--pill-shadow);
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.animate-pulse-dot {
+  animation: pulseDot 2.2s ease-in-out infinite;
 }
 
 ::selection {
   background: var(--accent-soft);
+  color: var(--fg);
 }

@@ -95,130 +95,138 @@ export function AuthForm({ mode }: AuthFormProps) {
   }
 
   return (
-    <div className="px-6 py-12 max-w-sm mx-auto">
-      <div className="flex items-center gap-2.5 mb-6">
-        <span className="w-9 h-9 rounded-xl bg-[var(--accent)] text-white flex items-center justify-center">
-          <Activity className="w-5 h-5" />
-        </span>
-        <h1 className="text-2xl font-extrabold tracking-tight">
-          {isSignup ? "Join Pulse" : "Sign in to Pulse"}
-        </h1>
-      </div>
-
-      {!configured && (
-        <div className="mb-4 p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 text-xs">
-          Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
-          <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to <code>.env.local</code> to
-          enable authentication.
+    <div className="max-w-md mx-auto mt-4 rounded-3xl pulse-card overflow-hidden">
+      <div className="h-1 w-full bg-gradient-to-r from-[#ff563f] via-[#f59e0b] to-[#6366f1]" />
+      <div className="p-7">
+        <div className="flex items-center gap-3 mb-2">
+          <span className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#ff563f] to-[#f59e0b] text-white flex items-center justify-center shadow-sm">
+            <Activity className="w-5 h-5 stroke-[2.5]" />
+          </span>
+          <h1 className="text-2xl font-extrabold tracking-tight">
+            {isSignup ? "Join Pulse" : "Welcome back"}
+          </h1>
         </div>
-      )}
+        <p className="text-sm text-[var(--muted)] mb-6">
+          {isSignup
+            ? "Create a free account to curate your stream and post."
+            : "Sign in to pick up where you left off."}
+        </p>
 
-      <button
-        type="button"
-        onClick={() => void handleGoogleOAuth()}
-        className="w-full py-2.5 px-4 rounded-full border border-[var(--border)] hover:bg-[var(--surface-hover)] font-semibold text-sm transition cursor-pointer"
-      >
-        Continue with Google
-      </button>
-
-      <div className="my-5 flex items-center gap-3 text-xs text-[var(--muted)]">
-        <span className="flex-1 h-px bg-[var(--border)]" />
-        <span>or</span>
-        <span className="flex-1 h-px bg-[var(--border)]" />
-      </div>
-
-      <form onSubmit={(e) => void handleEmailSubmit(e)} className="space-y-3.5">
-        {isSignup && (
-          <>
-            <div>
-              <label className="block text-xs font-medium text-[var(--muted)] mb-1">
-                Handle
-              </label>
-              <input
-                type="text"
-                required
-                value={handle}
-                onChange={(e) => setHandle(e.target.value)}
-                placeholder="your_handle"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] focus:border-[var(--accent)] outline-none text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-[var(--muted)] mb-1">
-                Display name
-              </label>
-              <input
-                type="text"
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                placeholder="Your Name"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] focus:border-[var(--accent)] outline-none text-sm"
-              />
-            </div>
-          </>
+        {!configured && (
+          <div className="mb-4 p-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-xs">
+            Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
+            <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to <code>.env.local</code> to
+            enable authentication.
+          </div>
         )}
-
-        <div>
-          <label className="block text-xs font-medium text-[var(--muted)] mb-1">
-            Email
-          </label>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] focus:border-[var(--accent)] outline-none text-sm"
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-medium text-[var(--muted)] mb-1">
-            Password
-          </label>
-          <input
-            type="password"
-            required
-            minLength={6}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] focus:border-[var(--accent)] outline-none text-sm"
-          />
-        </div>
-
-        {error && <p className="text-xs text-[var(--danger)]">{error}</p>}
 
         <button
-          type="submit"
-          disabled={submitting}
-          className="w-full py-2.5 px-4 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-60 text-white font-semibold text-sm transition cursor-pointer"
+          type="button"
+          onClick={() => void handleGoogleOAuth()}
+          className="w-full py-2.5 px-4 rounded-full bg-[var(--bg-subtle)] border border-[var(--border-strong)] hover:bg-[var(--surface-hover)] font-semibold text-sm transition cursor-pointer"
         >
-          {submitting
-            ? "Please wait…"
-            : isSignup
-              ? "Create account"
-              : "Sign in"}
+          Continue with Google
         </button>
-      </form>
 
-      <p className="mt-6 text-center text-sm text-[var(--muted)]">
-        {isSignup ? (
-          <>
-            Already have an account?{" "}
-            <Link href="/login" className="text-[var(--accent)] hover:underline">
-              Sign in
-            </Link>
-          </>
-        ) : (
-          <>
-            New to Pulse?{" "}
-            <Link href="/signup" className="text-[var(--accent)] hover:underline">
-              Create account
-            </Link>
-          </>
-        )}
-      </p>
+        <div className="my-5 flex items-center gap-3 text-xs text-[var(--muted)]">
+          <span className="flex-1 h-px bg-[var(--border)]" />
+          <span>or</span>
+          <span className="flex-1 h-px bg-[var(--border)]" />
+        </div>
+
+        <form onSubmit={(e) => void handleEmailSubmit(e)} className="space-y-3.5">
+          {isSignup && (
+            <>
+              <div>
+                <label className="block text-xs font-semibold text-[var(--muted)] mb-1">
+                  Handle
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={handle}
+                  onChange={(e) => setHandle(e.target.value)}
+                  placeholder="your_handle"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border)] focus:border-[var(--accent)] outline-none text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[var(--muted)] mb-1">
+                  Display name
+                </label>
+                <input
+                  type="text"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  placeholder="Your Name"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border)] focus:border-[var(--accent)] outline-none text-sm"
+                />
+              </div>
+            </>
+          )}
+
+          <div>
+            <label className="block text-xs font-semibold text-[var(--muted)] mb-1">
+              Email
+            </label>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border)] focus:border-[var(--accent)] outline-none text-sm"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[var(--muted)] mb-1">
+              Password
+            </label>
+            <input
+              type="password"
+              required
+              minLength={6}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border)] focus:border-[var(--accent)] outline-none text-sm"
+            />
+          </div>
+
+          {error && <p className="text-xs text-[var(--danger)]">{error}</p>}
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#ff563f] to-[#f59e0b] hover:brightness-110 disabled:opacity-60 text-white font-bold text-sm transition shadow-sm cursor-pointer"
+          >
+            {submitting
+              ? "Please wait…"
+              : isSignup
+                ? "Create account"
+                : "Sign in"}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-[var(--muted)]">
+          {isSignup ? (
+            <>
+              Already have an account?{" "}
+              <Link href="/login" className="text-[var(--accent)] font-semibold hover:underline">
+                Sign in
+              </Link>
+            </>
+          ) : (
+            <>
+              New to Pulse?{" "}
+              <Link href="/signup" className="text-[var(--accent)] font-semibold hover:underline">
+                Create account
+              </Link>
+            </>
+          )}
+        </p>
+      </div>
     </div>
   );
 }

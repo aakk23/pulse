@@ -87,7 +87,7 @@ export function InfiniteFeed({
           void loadPage(cursor, false);
         }
       },
-      { rootMargin: "200px" }
+      { rootMargin: "260px" }
     );
 
     observer.observe(node);
@@ -96,15 +96,18 @@ export function InfiniteFeed({
 
   if (loading) {
     return (
-      <div className="divide-y divide-[var(--border)]">
+      <div className="space-y-3">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="px-4 py-4 animate-pulse flex gap-3">
-            <div className="w-10 h-10 rounded-full bg-[var(--surface-hover)] shrink-0" />
-            <div className="flex-1 space-y-2">
-              <div className="h-3.5 w-40 rounded bg-[var(--surface-hover)]" />
-              <div className="h-3.5 w-full rounded bg-[var(--surface-hover)]" />
-              <div className="h-3.5 w-2/3 rounded bg-[var(--surface-hover)]" />
+          <div key={i} className="rounded-3xl pulse-card p-5 animate-pulse space-y-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-[var(--surface-hover)] shrink-0" />
+              <div className="space-y-1.5">
+                <div className="h-3.5 w-32 rounded-full bg-[var(--surface-hover)]" />
+                <div className="h-2.5 w-20 rounded-full bg-[var(--surface-hover)]" />
+              </div>
             </div>
+            <div className="h-3.5 w-full rounded-full bg-[var(--surface-hover)]" />
+            <div className="h-3.5 w-3/4 rounded-full bg-[var(--surface-hover)]" />
           </div>
         ))}
       </div>
@@ -113,12 +116,12 @@ export function InfiniteFeed({
 
   if (error) {
     return (
-      <div className="px-4 py-10 text-center">
+      <div className="rounded-3xl pulse-card px-6 py-10 text-center">
         <p className="text-sm text-[var(--danger)]">{error}</p>
         <button
           type="button"
           onClick={() => void loadPage(null, true)}
-          className="mt-3 px-4 py-1.5 rounded-full bg-[var(--accent)] text-white text-sm font-semibold cursor-pointer"
+          className="mt-4 px-5 py-2 rounded-full bg-[var(--accent)] text-white text-xs font-bold cursor-pointer"
         >
           Retry
         </button>
@@ -128,14 +131,14 @@ export function InfiniteFeed({
 
   if (posts.length === 0) {
     return (
-      <div className="px-6 py-12 text-center text-[var(--muted)] text-sm">
+      <div className="rounded-3xl pulse-card px-6 py-12 text-center text-[var(--muted)] text-sm">
         {emptyMessage}
       </div>
     );
   }
 
   return (
-    <div>
+    <div className="space-y-3">
       {posts.map((post) => (
         <PostCard
           key={`${post.id}-${post.repostedBy?.id ?? "orig"}`}
@@ -148,7 +151,10 @@ export function InfiniteFeed({
 
       <div ref={sentinelRef} className="py-6 flex justify-center">
         {loadingMore && (
-          <span className="text-xs text-[var(--muted)]">Loading more…</span>
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full pulse-card text-xs text-[var(--muted)] font-medium">
+            <span className="h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse-dot" />
+            Loading more…
+          </span>
         )}
       </div>
     </div>

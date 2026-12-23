@@ -9,6 +9,7 @@ interface FollowButtonProps {
   handle: string;
   initialFollowing: boolean;
   isAuthenticated: boolean;
+  compact?: boolean;
   onChange?: (following: boolean, followersCount: number) => void;
 }
 
@@ -16,6 +17,7 @@ export function FollowButton({
   handle,
   initialFollowing,
   isAuthenticated,
+  compact = false,
   onChange,
 }: FollowButtonProps) {
   const router = useRouter();
@@ -55,10 +57,11 @@ export function FollowButton({
       onClick={() => void toggle()}
       disabled={pending}
       className={cn(
-        "px-4 py-1.5 rounded-full text-sm font-semibold transition cursor-pointer",
+        "rounded-full font-semibold transition cursor-pointer shrink-0",
+        compact ? "px-3 py-1 text-xs" : "px-4 py-1.5 text-sm",
         following
-          ? "border border-[var(--border)] hover:border-[var(--danger)] hover:text-[var(--danger)]"
-          : "bg-[var(--fg)] text-[var(--bg)] hover:opacity-90"
+          ? "border border-[var(--border-strong)] text-[var(--fg)] hover:border-[var(--danger)] hover:text-[var(--danger)]"
+          : "bg-[var(--fg)] text-[var(--bg)] hover:bg-[var(--accent)] hover:text-white"
       )}
     >
       {following ? "Following" : "Follow"}

@@ -14,33 +14,31 @@ export function ProfilePostsClient({ handle, currentUser }: ProfilePostsClientPr
   const [tab, setTab] = useState<"posts" | "replies">("posts");
 
   return (
-    <div>
-      <div className="flex border-b border-[var(--border)]">
+    <div className="space-y-4 mt-4">
+      <div className="inline-flex p-1 rounded-full pulse-card">
         <button
           type="button"
           onClick={() => setTab("posts")}
           className={cn(
-            "flex-1 py-3 text-sm font-semibold relative hover:bg-[var(--surface-hover)] transition cursor-pointer",
-            tab === "posts" ? "text-[var(--fg)]" : "text-[var(--muted)]"
+            "px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer",
+            tab === "posts"
+              ? "bg-[var(--fg)] text-[var(--bg)] shadow-sm"
+              : "text-[var(--muted)] hover:text-[var(--fg)]"
           )}
         >
           Posts
-          {tab === "posts" && (
-            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-1 rounded-full bg-[var(--accent)]" />
-          )}
         </button>
         <button
           type="button"
           onClick={() => setTab("replies")}
           className={cn(
-            "flex-1 py-3 text-sm font-semibold relative hover:bg-[var(--surface-hover)] transition cursor-pointer",
-            tab === "replies" ? "text-[var(--fg)]" : "text-[var(--muted)]"
+            "px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer",
+            tab === "replies"
+              ? "bg-[var(--fg)] text-[var(--bg)] shadow-sm"
+              : "text-[var(--muted)] hover:text-[var(--fg)]"
           )}
         >
           Replies
-          {tab === "replies" && (
-            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-1 rounded-full bg-[var(--accent)]" />
-          )}
         </button>
       </div>
 

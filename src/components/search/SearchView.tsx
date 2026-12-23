@@ -78,100 +78,99 @@ export function SearchView({
   }
 
   return (
-    <div>
-      <div className="sticky top-0 z-30 bg-[var(--bg)]/85 backdrop-blur border-b border-[var(--border)]">
-        <form onSubmit={onSubmit} className="px-4 py-3 relative">
-          <Search className="w-4 h-4 text-[var(--muted)] absolute left-7.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+    <div className="space-y-4">
+      <div className="rounded-3xl pulse-card p-4 space-y-3">
+        <form onSubmit={onSubmit} className="relative">
+          <Search className="w-4 h-4 text-[var(--muted)] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Search posts or @handles"
+            placeholder="Search movie reviews, quotes, keywords, or @handles…"
             aria-label="Search Pulse"
-            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[var(--surface)] border border-transparent focus:border-[var(--accent)] focus:bg-[var(--bg)] outline-none text-sm transition"
+            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border)] focus:border-[var(--accent)] outline-none text-sm transition"
           />
         </form>
 
-        <div className="flex">
+        <div className="inline-flex p-1 rounded-full bg-[var(--bg-subtle)] border border-[var(--border)]">
           <button
             type="button"
             onClick={() => setType("posts")}
             className={cn(
-              "flex-1 py-3 text-sm font-semibold relative hover:bg-[var(--surface-hover)] transition cursor-pointer",
-              type === "posts" ? "text-[var(--fg)]" : "text-[var(--muted)]"
+              "px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer",
+              type === "posts"
+                ? "bg-[var(--fg)] text-[var(--bg)] shadow-sm"
+                : "text-[var(--muted)] hover:text-[var(--fg)]"
             )}
           >
             Posts
-            {type === "posts" && (
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-1 rounded-full bg-[var(--accent)]" />
-            )}
           </button>
           <button
             type="button"
             onClick={() => setType("users")}
             className={cn(
-              "flex-1 py-3 text-sm font-semibold relative hover:bg-[var(--surface-hover)] transition cursor-pointer",
-              type === "users" ? "text-[var(--fg)]" : "text-[var(--muted)]"
+              "px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer",
+              type === "users"
+                ? "bg-[var(--fg)] text-[var(--bg)] shadow-sm"
+                : "text-[var(--muted)] hover:text-[var(--fg)]"
             )}
           >
             People
-            {type === "users" && (
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-1 rounded-full bg-[var(--accent)]" />
-            )}
           </button>
         </div>
       </div>
 
       {!activeQuery.trim() ? (
-        <div className="px-6 py-12 text-center text-sm text-[var(--muted)]">
-          Try searching keywords from posts or a partial @handle.
+        <div className="rounded-3xl pulse-card px-6 py-12 text-center text-sm text-[var(--muted)]">
+          Try searching “Nolan”, “discipline”, “AI”, or a handle like “cinephile”.
         </div>
       ) : loading ? (
-        <div className="px-6 py-10 text-center text-sm text-[var(--muted)]">
+        <div className="rounded-3xl pulse-card px-6 py-10 text-center text-sm text-[var(--muted)]">
           Searching…
         </div>
       ) : error ? (
-        <div className="px-6 py-10 text-center text-sm text-[var(--danger)]">
+        <div className="rounded-3xl pulse-card px-6 py-10 text-center text-sm text-[var(--danger)]">
           {error}
         </div>
       ) : type === "users" ? (
         users.length === 0 ? (
-          <div className="px-6 py-12 text-center text-sm text-[var(--muted)]">
+          <div className="rounded-3xl pulse-card px-6 py-12 text-center text-sm text-[var(--muted)]">
             No people found for “{activeQuery}”.
           </div>
         ) : (
-          <ul className="divide-y divide-[var(--border)]">
+          <div className="space-y-3">
             {users.map((user) => (
-              <li key={user.id}>
-                <Link
-                  href={`/${encodeURIComponent(user.handle)}`}
-                  className="flex items-start gap-3 px-4 py-3.5 hover:bg-[var(--surface-hover)] transition"
-                >
-                  <Avatar
-                    displayName={user.displayName}
-                    handle={user.handle}
-                    avatarUrl={user.avatarUrl}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="font-bold truncate">{user.displayName}</div>
-                    <div className="text-sm text-[var(--muted)] truncate">
-                      @{user.handle} · {formatCompactCount(user.followersCount)} followers
-                    </div>
-                    {user.bio && (
-                      <p className="text-sm mt-1 line-clamp-2">{user.bio}</p>
-                    )}
+              <Link
+                key={user.id}
+                href={`/${encodeURIComponent(user.handle)}`}
+                className="flex items-start gap-3.5 rounded-3xl pulse-card p-4 hover:border-[var(--border-strong)] transition"
+              >
+                <Avatar
+                  displayName={user.displayName}
+                  handle={user.handle}
+                  avatarUrl={user.avatarUrl}
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="font-bold truncate">{user.displayName}</div>
+                  <div className="text-xs text-[var(--muted)] font-mono-num">
+                    @{user.handle} · {formatCompactCount(user.followersCount)} followers
                   </div>
-                </Link>
-              </li>
+                  {user.bio && (
+                    <p className="text-sm mt-1.5 line-clamp-2 text-[var(--fg)]/90">
+                      {user.bio}
+                    </p>
+                  )}
+                </div>
+              </Link>
             ))}
-          </ul>
+          </div>
         )
       ) : posts.length === 0 ? (
-        <div className="px-6 py-12 text-center text-sm text-[var(--muted)]">
+        <div className="rounded-3xl pulse-card px-6 py-12 text-center text-sm text-[var(--muted)]">
           No posts found for “{activeQuery}”.
         </div>
       ) : (
-        <div>
+        <div className="space-y-3">
           {posts.map((post) => (
             <PostCard key={post.id} post={post} currentUser={currentUser} />
           ))}

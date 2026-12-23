@@ -4,11 +4,12 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Pulse",
     short_name: "Pulse",
-    description: "Fast, text-first conversations with transparent recommendations and real-time trending.",
+    description:
+      "A modern, text-first stream for daily quotes, movie reviews, and real-time trends.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0b0e11",
-    theme_color: "#1d9bf0",
+    background_color: "#08090c",
+    theme_color: "#ff563f",
     icons: [
       {
         src: "/icon.svg",

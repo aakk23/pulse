@@ -19,37 +19,41 @@ export function ThreadViewClient({ thread, currentUser }: ThreadViewClientProps)
   const [replies, setReplies] = useState<PostDTO[]>(thread.replies);
 
   return (
-    <div>
-      <div className="sticky top-0 z-30 bg-[var(--bg)]/85 backdrop-blur border-b border-[var(--border)] px-4 py-3 flex items-center gap-3">
+    <div className="space-y-4">
+      <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={() => router.back()}
           aria-label="Go back"
-          className="p-1.5 rounded-full hover:bg-[var(--surface-hover)] transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full pulse-card text-xs font-semibold hover:border-[var(--border-strong)] transition cursor-pointer"
         >
-          <ArrowLeft className="w-5 h-5" />
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Back
         </button>
-        <h1 className="text-lg font-extrabold">Post</h1>
+        <span className="text-xs text-[var(--muted)] font-mono-num">
+          {formatFullTimestamp(thread.post.createdAt)}
+        </span>
       </div>
 
-      {thread.ancestors.map((ancestor) => (
-        <PostCard
-          key={ancestor.id}
-          post={ancestor}
-          currentUser={currentUser}
-        />
-      ))}
+      {thread.ancestors.length > 0 && (
+        <div className="space-y-3 pl-4 border-l-2 border-[var(--border-strong)]">
+          {thread.ancestors.map((ancestor) => (
+            <PostCard
+              key={ancestor.id}
+              post={ancestor}
+              currentUser={currentUser}
+            />
+          ))}
+        </div>
+      )}
 
-      <div className="bg-[var(--surface)]/30">
+      <div className="ring-1 ring-[var(--accent)]/30 rounded-3xl">
         <PostCard
           post={thread.post}
           currentUser={currentUser}
           isDetail
           onDeleted={() => router.push("/")}
         />
-        <div className="px-4 py-2 text-xs text-[var(--muted)] border-b border-[var(--border)]">
-          {formatFullTimestamp(thread.post.createdAt)}
-        </div>
       </div>
 
       {currentUser ? (
@@ -61,33 +65,38 @@ export function ThreadViewClient({ thread, currentUser }: ThreadViewClientProps)
           onPostCreated={(newReply) => setReplies((prev) => [...prev, newReply])}
         />
       ) : (
-        <div className="px-4 py-4 border-b border-[var(--border)] text-sm text-[var(--muted)] flex items-center justify-between">
-          <span>Sign in to join this conversation.</span>
+        <div className="rounded-3xl pulse-card px-5 py-4 text-sm text-[var(--muted)] flex items-center justify-between gap-3">
+          <span>Sign in to add your reply to this thread.</span>
           <Link
             href="/login"
-            className="px-3.5 py-1.5 rounded-full bg-[var(--accent)] text-white font-semibold text-xs"
+            className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#ff563f] to-[#f59e0b] text-white font-bold text-xs shrink-0"
           >
             Sign in
           </Link>
         </div>
       )}
 
-      <div>
+      <div className="space-y-3">
         {replies.length === 0 ? (
-          <div className="px-6 py-10 text-center text-sm text-[var(--muted)]">
-            No replies yet. Start the thread!
+          <div className="rounded-3xl pulse-card px-6 py-10 text-center text-sm text-[var(--muted)]">
+            No replies yet. Start the conversation!
           </div>
         ) : (
-          replies.map((reply) => (
-            <PostCard
-              key={reply.id}
-              post={reply}
-              currentUser={currentUser}
-              onDeleted={(id) =>
-                setReplies((prev) => prev.filter((r) => r.id !== id))
-              }
-            />
-          ))
+          <>
+            <div className="px-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+              Replies ({replies.length})
+            </div>
+            {replies.map((reply) => (
+              <PostCard
+                key={reply.id}
+                post={reply}
+                currentUser={currentUser}
+                onDeleted={(id) =>
+                  setReplies((prev) => prev.filter((r) => r.id !== id))
+                }
+              />
+            ))}
+          </>
         )}
       </div>
     </div>

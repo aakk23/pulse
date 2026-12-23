@@ -14,9 +14,12 @@ export default async function EditProfilePage() {
   if (!currentUser) redirect("/login");
 
   return (
-    <div>
-      <div className="sticky top-0 z-30 bg-[var(--bg)]/85 backdrop-blur border-b border-[var(--border)] px-4 py-3">
-        <h1 className="text-lg font-extrabold">Edit profile</h1>
+    <div className="space-y-4">
+      <div className="rounded-3xl pulse-card p-5">
+        <h1 className="text-xl font-extrabold tracking-tight">Edit profile</h1>
+        <p className="text-xs text-[var(--muted)] mt-0.5">
+          Update how you appear across Pulse.
+        </p>
       </div>
       <EditProfileForm profile={currentUser} />
     </div>
