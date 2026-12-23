@@ -18,6 +18,8 @@ export const viewport: Viewport = {
   themeColor: "#1d9bf0",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function RootLayout({
   children,
 }: {

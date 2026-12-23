@@ -57,3 +57,29 @@ All authenticated routes accept **both** Supabase SSR cookies (Web/PWA) and `Aut
 - `GET /api/v1/hashtags/:tag`
 - `GET /api/v1/search?q=&type=posts|users`
 - `POST /api/v1/internal/trending-recompute` (Bearer `CRON_SECRET`)
+
+## Deploy to Cloudflare Workers (\$0/mo Free Tier, Commercial-Friendly)
+
+1. **Test the Cloudflare bundle locally:**
+   ```bash
+   npm run cf:build
+   ```
+2. **Authenticate Wrangler (once) & deploy:**
+   ```bash
+   npx wrangler login
+   npm run cf:deploy
+   ```
+3. **Add runtime secrets on Cloudflare Workers** (repeat for each server secret):
+   ```bash
+   npx wrangler secret put NEXT_PUBLIC_SUPABASE_URL
+   npx wrangler secret put NEXT_PUBLIC_SUPABASE_ANON_KEY
+   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+   npx wrangler secret put UPSTASH_REDIS_REST_URL
+   npx wrangler secret put UPSTASH_REDIS_REST_TOKEN
+   npx wrangler secret put CRON_SECRET
+   ```
+   *(Note: `NEXT_PUBLIC_*` vars are also baked at build time if present in `.env.local` or CI env.)*
+4. **Update OAuth & Cron:**
+   - Add `https://<your-worker-url>/auth/callback` under **Supabase → Authentication → URL Configuration → Redirect URLs**.
+   - Set `PULSE_APP_URL` and `CRON_SECRET` in **GitHub → Settings → Secrets and variables → Actions** so `.github/workflows/trending-cron.yml` refreshes trends every 30 minutes and keeps Supabase active.
+
