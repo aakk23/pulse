@@ -1,0 +1,25 @@
+name: Trending Recompute & DB Keep-Alive
+
+on:
+  schedule:
+    # Every 30 minutes — updates trending snapshots AND prevents Supabase Free Tier 7-day pause
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  recompute:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger trending recompute
+        env:
+          APP_URL: ${{ secrets.PULSE_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Set PULSE_APP_URL and CRON_SECRET repository secrets to enable."
+            exit 0
+          fi
+          curl --fail --silent --show-error \
+            -X POST \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "${APP_URL%/}/api/v1/internal/trending-recompute"
